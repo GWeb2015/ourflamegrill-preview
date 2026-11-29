@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#fffbf5"/>
+  <circle cx="900" cy="420" r="300" fill="url(#g)" opacity="0.35"/>
+  <circle cx="300" cy="200" r="180" fill="url(#g)" opacity="0.2"/>
+  <text x="120" y="330" font-family="Georgia, serif" font-size="72" font-weight="700" fill="#0f172a" letter-spacing="-2">Our Flame Grill</text>
+  <text x="120" y="430" font-family="Georgia, serif" font-size="40" fill="#c2410c" font-weight="700">Flame-Grilled &#8222; Fish Hoek, Cape Town</text>
+  <text x="120" y="490" font-family="Inter, sans-serif" font-size="28" fill="#474747">Breakfast &#8226; Lunch &#8226; Dinner &#8226; Order Online</text>
+</svg>
