@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Staff Login — Our Flame Grill (Stage 2 Preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="login-page">
+
+<div class="preview-ribbon">STAGE 2 PREVIEW &nbsp;&#8226;&nbsp; NOT LIVE &nbsp;&#8226;&nbsp; DEMO DATA ONLY</div>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="assets/images/burger-bbq.jpg" alt="Flame-grilled burger" />
+      <div>
+        <span>OUR FLAME</span>
+        <strong>GRILL</strong>
+        <small>Staff Portal</small>
+      </div>
+    </div>
+
+    <h1>Welcome back</h1>
+    <p class="login-sub">Sign in to manage bookings, menu items and specials.</p>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" placeholder="admin" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
+      </div>
+      <div class="login-error" id="login-error" role="alert" hidden></div>
+      <button class="btn-primary" type="submit">Sign In</button>
+    </form>
+
+    <div class="demo-credentials">
+      <strong>Demo access</strong>
+      <span>Username: <code>admin</code></span>
+      <span>Password: <code>demo1234</code></span>
+    </div>
+  </div>
+
+  <p class="login-foot">
+    <a href="../index.html">&#8592; Back to public site</a>
+  </p>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
