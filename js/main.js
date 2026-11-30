@@ -9,62 +9,137 @@
   const BOOKING_KEY = "flamegrill_bookings";
   const WA_NUMBER = "27217821465";
 
-  // Clean royalty-free food photos (downloaded locally into assets/images)
-  const IMG = {
-    chicken: "assets/images/grilled-chicken.jpg",
-    wors: "assets/images/grilled-meat.jpg",
-    steak: "assets/images/steak-grill.jpg",
-    burgerBbq: "assets/images/burger-bbq.jpg",
-    burgerCheese: "assets/images/burger-cheese.jpg",
-    breakfast: "assets/images/breakfast.jpg",
-    pancakes: "assets/images/pancakes.jpg",
-    chips: "assets/images/fries.jpg",
-    salad: "assets/images/salad.jpg",
-    coffee: "assets/images/coffee.jpg",
-    juice: "assets/images/juice.jpg",
-    milkshake: "assets/images/milkshake.jpg",
-  };
+  // Real menu and product photos from the client's own Mr D listing
+  const MRD = "assets/images/mrd/";
+  const GEN = "assets/images/";
+  function item(id, name, price, image, alt, desc, tag) {
+    return { id: id, name: name, price: price, img: image, alt: alt, desc: desc || "", tag: tag || "" };
+  }
 
-  // Menu data grouped by section (Steers-style categories)
   const SECTIONS = [
     {
-      category: "grill",
-      title: "Flame Grill & Chips",
-      desc: "Flame-grilled to order — from our grill to your plate. Served with your choice of sides.",
+      category: "classic",
+      title: "Classic Burgers",
+      desc: "Flame-grilled favourites served with hand cut chips.",
       items: [
-        { id: "m1", name: "Flame-Grilled Chicken", price: 95, desc: "Half chicken flame-grilled with peri-peri or lemon & herb, served with chips or rice.", tag: "BEST SELLER", img: IMG.chicken, alt: "Flame-grilled chicken breast served with roasted vegetables and lemon" },
-        { id: "m2", name: "Beef Wors", price: 85, desc: "Traditional South African boerewors, flame-grilled and served with pap and chakalaka.", img: IMG.wors, alt: "Flame-grilled beef steak and boerewors with grilled tomatoes on a wooden board" },
-        { id: "m3", name: "Lamb Chops", price: 140, desc: "Tender lamb chops marinated in rosemary and garlic, flame-grilled to perfection.", tag: "CHEF'S PICK", img: IMG.steak, alt: "Flame-grilled lamb chops served with chips and fresh herbs" },
+        item("c1", "Beef Burger", 95, MRD + "beef-burger.png", "Flame-grilled beef burger with lettuce and tomato"),
+        item("c2", "Crumbed Chicken Burger", 95, MRD + "crumbed-chicken-burger.png", "Crumbed chicken burger with lettuce and mayo"),
+        item("c3", "Sparerib Burger", 95, MRD + "sparerib-burger.png", "Sparerib burger served with chips"),
+        item("c4", "Double Beef Burger", 135, MRD + "double-beef-burger.png", "Double beef patty burger"),
+        item("c5", "Double Crumbed Chicken Burger", 135, MRD + "double-crumbed-chicken-burger.png", "Double crumbed chicken burger"),
+        item("c6", "Double Sparerib Burger", 135, MRD + "double-sparerib-burger.png", "Double sparerib burger"),
+        item("c7", "Veggie Burger", 99, MRD + "veggie-burger.png", "Vegetarian burger"),
       ],
     },
     {
-      category: "burgers",
-      title: "Flame-Grilled Burgers",
-      desc: "Flame-grilled beef and chicken burgers, served with chips and a whole lot of care.",
+      category: "light",
+      title: "Light Meals & Sides",
+      desc: "Something lighter, or a little extra on the side.",
       items: [
-        { id: "m4", name: "Smoky BBQ Burger", price: 65, desc: "Beef patty, melted cheese, caramelised onion and house BBQ sauce on a toasted bun.", img: IMG.burgerBbq, alt: "Smoky BBQ beef burger with melted cheese, egg and fresh lettuce" },
-        { id: "m5", name: "Cheeseburger", price: 58, desc: "Classic beef patty with American cheese, pickles, lettuce and special sauce.", img: IMG.burgerCheese, alt: "Two flame-grilled cheeseburgers with lettuce and tomato on a wooden board" },
-        { id: "m6", name: "Chicken Burger", price: 62, desc: "Flame-grilled chicken fillet with mayo, lettuce and tomato. Mild, hot or lemon & herb.", img: IMG.chicken, alt: "Flame-grilled chicken fillet served with fresh vegetables" },
+        item("l1", "Chicken Wrap", 95, GEN + "grilled-chicken.jpg", "Grilled chicken wrap"),
+        item("l2", "Chilli Poppers (X3)", 105, MRD + "chilli-poppers.png", "Three chilli poppers"),
       ],
     },
     {
-      category: "breakfast",
-      title: "All-Day Breakfast",
-      desc: "Start your day the flame-grilled way — served all day, every day.",
+      category: "gourmet",
+      title: "Gourmet Burgers",
+      desc: "Stacked with the good stuff — our most-ordered burgers.",
       items: [
-        { id: "m7", name: "Full English Breakfast", price: 72, desc: "Eggs, bacon, sausage, grilled tomato, mushrooms, beans and toast.", tag: "ALL DAY", img: IMG.breakfast, alt: "Full English breakfast with fried egg, bacon and toast" },
-        { id: "m8", name: "Stack of Pancakes", price: 48, desc: "Fluffy buttermilk pancakes with maple syrup, butter and fresh berries.", img: IMG.pancakes, alt: "Stack of pancakes topped with blueberries and bananas" },
+        item("g1", "Howzit Gourmet Burger", 120, MRD + "howzit-gourmet-burger.png", "Howzit gourmet burger with crumbed chicken and cheese", "Crumbed Chicken Breast, Cheese, Hashbrown & 1000 Island Sauce", "MOST ORDERED"),
+        item("g2", "Van Special Gourmet Burger", 150, MRD + "van-special-gourmet-burger.png", "Van Special gourmet burger with bacon and avo", "Beef Patty, Bacon, Avo & Feta", "MOST ORDERED"),
+        item("g3", "Lekker Gourmet Burger", 220, MRD + "lekker-gourmet-burger.png", "Lekker gourmet burger with fillet steak and beef patty", "Fillet Steak, Beef Patty, Bacon, Cheese & Choice of Sauce"),
+        item("g4", "Jislaaik Gourmet Burger", 170, MRD + "jislaaik-gourmet-burger.png", "Jislaaik gourmet burger with jalapenos and feta", "Beef Patty, Bacon, Jalapenos, Guacamole, Feta & Cream Cheese"),
+        item("g5", "Dagwood Gourmet Burger", 130, MRD + "dagwood-gourmet-burger.png", "Dagwood gourmet burger with bacon and fried egg", "Beef Patty, Cheese, Bacon & fried Egg", "MOST ORDERED"),
+        item("g6", "Hawaiian Gourmet Burger", 125, MRD + "hawaiian-gourmet-burger.png", "Hawaiian gourmet burger with pineapple", "Crumbed Chicken Breast, Bacon, Cheese, Pineapple & 1000 Island Sauce"),
+        item("g7", "Ja,Nee Gourmet Burger", 155, MRD + "jane-gourmet-burger.png", "Ja,Nee gourmet burger with fig and brie", "Crumbed Chicken Breast, Bacon, Fig, Brie & Rocket"),
+      ],
+    },
+    {
+      category: "ribs",
+      title: "Ribs",
+      desc: "BBQ pork ribs with hand cut chips.",
+      items: [
+        item("r1", "400g BBQ Pork Ribs & Hand Cut Chips", 240, MRD + "ribs.png", "400g BBQ pork ribs with hand cut chips"),
+        item("r2", "600g BBQ Pork Ribs & Hand Cut Chips", 299, MRD + "ribs.png", "600g BBQ pork ribs with hand cut chips"),
+        item("r3", "1kg BBQ Pork Ribs & Hand Cut Chips", 395, MRD + "ribs.png", "1kg BBQ pork ribs with hand cut chips"),
+      ],
+    },
+    {
+      category: "chicken",
+      title: "Flame Grilled Chicken",
+      desc: "Flame-grilled chicken with hand cut chips.",
+      items: [
+        item("f1", "1/4 Flame-Grilled Chicken & Hand Cut Chips", 95, MRD + "quarter-chicken.png", "Quarter flame-grilled chicken with chips"),
+        item("f2", "1/2 Flame-Grilled Chicken & Hand Cut Chips", 165, MRD + "half-chicken.png", "Half flame-grilled chicken with chips"),
+        item("f3", "Whole Flame-Grilled Chicken & Hand Cut Chips", 260, MRD + "whole-chicken.png", "Whole flame-grilled chicken with chips"),
+      ],
+    },
+    {
+      category: "gatsbys",
+      title: "Gatsbys",
+      desc: "A Cape Town classic — loaded, generous and made to share.",
+      items: [
+        item("a1", "Chip Gatsby", 90, MRD + "chip-gatsby.png", "Chip Gatsby filled with chips and sauces"),
+        item("a2", "Vienna Gatsby", 125, MRD + "vienna-gatsby.png", "Vienna Gatsby"),
+        item("a3", "Russian Gatsby", 140, MRD + "russian-gatsby.png", "Russian Gatsby"),
+        item("a4", "Calamari Gatsby", 175, MRD + "calamari-gatsby.png", "Calamari Gatsby"),
+        item("a5", "Sirloin Steak Gatsby", 180, MRD + "sirloin-gatsby.png", "Sirloin steak Gatsby"),
+        item("a6", "Full House Gatsby", 199.99, MRD + "full-house-gatsby.png", "Full House Gatsby"),
+        item("a7", "Crumbed Chicken Gatsby", 150, MRD + "crumbed-chicken-gatsby.png", "Crumbed chicken Gatsby", "", "MOST ORDERED"),
+      ],
+    },
+    {
+      category: "seafood",
+      title: "Seafood",
+      desc: "Fresh from the grill, served with chips.",
+      items: [
+        item("s1", "Hake & Chips", 145, MRD + "hake-chips.png", "Hake and hand cut chips"),
+        item("s2", "Calamari & Chips", 185, MRD + "calamari-chips.png", "Calamari and hand cut chips"),
+        item("s3", "Hake, Calamari & Chips", 249.99, MRD + "hake-calamari-chips.png", "Hake, calamari and hand cut chips"),
+      ],
+    },
+    {
+      category: "kids",
+      title: "Kid's Meals",
+      desc: "Little meals for our younger guests.",
+      items: [
+        item("k1", "Kids Chicken Strips & Chips", 90, MRD + "kids-strips.png", "Kids chicken strips with chips"),
+        item("k2", "Kids Chicken Pops", 80, MRD + "kids-pops.png", "Kids chicken pops"),
       ],
     },
     {
       category: "sides",
-      title: "Sides & Drinks",
-      desc: "The perfect companions to any flame-grilled meal.",
+      title: "Sides",
+      desc: "Hand cut chips and all the trimmings.",
       items: [
-        { id: "m9", name: "Hot Chips", price: 28, desc: "Crispy golden chips with salt, peri-peri or cheese seasoning.", img: IMG.chips, alt: "Crispy golden fries served in a paper basket" },
-        { id: "m10", name: "Creamy Coleslaw", price: 24, desc: "Fresh shredded cabbage and carrot in a creamy mayo dressing.", img: IMG.salad, alt: "Fresh colourful salad bowl with lettuce, tomato and vegetables" },
-        { id: "m11", name: "Iced Coffee", price: 32, desc: "Chilled espresso over ice with milk — perfect with any meal.", img: IMG.coffee, alt: "Cup of cappuccino coffee with latte art" },
-        { id: "m12", name: "Milkshake", price: 38, desc: "Vanilla, chocolate or strawberry — thick and creamy.", img: IMG.milkshake, alt: "Chocolate milkshake topped with whipped cream" },
+        item("d1", "Regular Hand Cut Chips", 60, MRD + "regular-chips.png", "Regular hand cut chips"),
+        item("d2", "Large Hand Cut Chips", 85, MRD + "large-chips.png", "Large hand cut chips"),
+        item("d3", "Family Hand Cut Chips", 140, MRD + "family-chips.png", "Family portion of hand cut chips"),
+        item("d4", "Coleslaw Small", 40, MRD + "coleslaw.png", "Small tub of coleslaw"),
+        item("d5", "Coleslaw Large", 55, MRD + "coleslaw.png", "Large tub of coleslaw"),
+        item("d6", "Small Greek Salad", 70, MRD + "greek-salad.png", "Small Greek salad"),
+        item("d7", "Chilli Poppers (3)", 105, MRD + "chilli-poppers.png", "Three chilli poppers"),
+        item("d8", "Onion Rings", 55, MRD + "onion-rings.png", "Golden onion rings"),
+      ],
+    },
+    {
+      category: "drinks",
+      title: "Drinks",
+      desc: "Something cold to wash it all down.",
+      items: [
+        item("b1", "Buddy Soft Drink", 28, GEN + "juice.jpg", "Cold soft drink"),
+        item("b2", "Water 500ml", 28, GEN + "juice.jpg", "Bottled water"),
+        item("b3", "2L Soft Drink", 48, GEN + "juice.jpg", "Two litre soft drink"),
+      ],
+    },
+    {
+      category: "milkshakes",
+      title: "Milkshake",
+      desc: "Thick, creamy 500ml milkshakes.",
+      items: [
+        item("h1", "Chocolate Milkshake 500ml", 55, MRD + "chocolate-milkshake.png", "Chocolate milkshake in a glass", "", "MOST ORDERED"),
+        item("h2", "Strawberry Milkshake 500ml", 55, MRD + "strawberry-milkshake.png", "Strawberry milkshake in a glass"),
+        item("h3", "Lime Milkshake 500ml", 55, MRD + "lime-milkshake.png", "Lime milkshake in a glass"),
       ],
     },
   ];

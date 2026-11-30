@@ -40,14 +40,14 @@
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Main Road",
+    "streetAddress": "146 Main Road",
     "addressLocality": "Fish Hoek",
     "addressRegion": "Cape Town",
     "postalCode": "7974",
     "addressCountry": "ZA"
   },
-  "geo": { "@type": "GeoCoordinates", "latitude": -34.1370, "longitude": 18.4273 },
-  "servesCuisine": "Flame-grilled, South African, Burgers, Breakfast",
+  "geo": { "@type": "GeoCoordinates", "latitude": -34.140398, "longitude": 18.429854 },
+  "servesCuisine": "Burgers, Grill, Fries, Ribs, Milkshakes, Light Meals, Chips, Gatsbys, Fast Food, Banting, Traditional, Chicken",
   "acceptsReservations": "True",
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:00", "closes": "21:00" },
@@ -55,7 +55,7 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "08:00", "closes": "20:00" }
   ],
   "hasMenu": "https://ourflamegrill.com/#menu",
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": 124 }
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": 1910 }
 }
 </script>
 </head>
@@ -116,10 +116,15 @@
   <nav class="category-nav" aria-label="Menu categories">
     <div class="container category-nav-inner">
       <a href="#menu" class="scroll-link active" data-cat="all">All</a>
-      <a href="#menu" class="scroll-link" data-cat="grill">Flame Grill</a>
-      <a href="#menu" class="scroll-link" data-cat="burgers">Flame-Grilled Burgers</a>
-      <a href="#menu" class="scroll-link" data-cat="breakfast">Breakfast</a>
-      <a href="#menu" class="scroll-link" data-cat="sides">Sides &amp; Drinks</a>
+      <a href="#menu" class="scroll-link" data-cat="classic">Classic Burgers</a>
+      <a href="#menu" class="scroll-link" data-cat="gourmet">Gourmet Burgers</a>
+      <a href="#menu" class="scroll-link" data-cat="ribs">Ribs</a>
+      <a href="#menu" class="scroll-link" data-cat="chicken">Flame Grill Chicken</a>
+      <a href="#menu" class="scroll-link" data-cat="gatsbys">Gatsbys</a>
+      <a href="#menu" class="scroll-link" data-cat="seafood">Seafood</a>
+      <a href="#menu" class="scroll-link" data-cat="kids">Kid's Meals</a>
+      <a href="#menu" class="scroll-link" data-cat="sides">Sides</a>
+      <a href="#menu" class="scroll-link" data-cat="milkshakes">Milkshakes</a>
       <a href="#booking" class="scroll-link" data-cat="booking">Book a Table</a>
     </div>
   </nav>
@@ -180,9 +185,9 @@
       </div>
     </div>
     <div>
-      <p>Our Flame Grill is a family-run small business in the heart of Fish Hoek, Cape Town — and that's exactly what we want it to feel like. The food we serve is a fusion of treating yourself to dinner and <a href="#menu">a taste of home</a>. From our flame-grilled burgers to our hearty breakfasts, everything is grilled fresh with a whole lot of care — because we want young and old to feel right at home.</p>
+      <p>Our Flame Grill is a family-run small business in the heart of Fish Hoek, Cape Town — and that's exactly what we want it to feel like. The food we serve is a fusion of treating yourself to dinner and <a href="#menu">a taste of home</a>. From our flame-grilled burgers and ribs to our famous Gatsbys and milkshakes, everything is prepared fresh with a whole lot of care — because we want young and old to feel right at home.</p>
       <div class="hero-stats">
-        <div class="hero-stat"><strong>4.8&#9733;</strong><span>124 happy reviews</span></div>
+        <div class="hero-stat"><strong>4.6&#9733;</strong><span>1,910 Mr D reviews</span></div>
         <div class="hero-stat"><strong>Open Daily</strong><span>8am &#8211; 10pm</span></div>
         <div class="hero-stat"><strong>Family Run</strong><span>Since day one</span></div>
       </div>
@@ -205,10 +210,17 @@
 
     <div class="menu-filters" role="tablist" aria-label="Menu categories">
       <button class="filter-btn active" data-category="all" role="tab" aria-selected="true">All</button>
-      <button class="filter-btn" data-category="grill" role="tab" aria-selected="false">Flame Grill</button>
-      <button class="filter-btn" data-category="burgers" role="tab" aria-selected="false">Flame-Grilled Burgers</button>
-      <button class="filter-btn" data-category="breakfast" role="tab" aria-selected="false">Breakfast</button>
-      <button class="filter-btn" data-category="sides" role="tab" aria-selected="false">Sides &amp; Drinks</button>
+      <button class="filter-btn" data-category="classic" role="tab" aria-selected="false">Classic Burgers</button>
+      <button class="filter-btn" data-category="gourmet" role="tab" aria-selected="false">Gourmet Burgers</button>
+      <button class="filter-btn" data-category="ribs" role="tab" aria-selected="false">Ribs</button>
+      <button class="filter-btn" data-category="chicken" role="tab" aria-selected="false">Flame Grilled Chicken</button>
+      <button class="filter-btn" data-category="gatsbys" role="tab" aria-selected="false">Gatsbys</button>
+      <button class="filter-btn" data-category="seafood" role="tab" aria-selected="false">Seafood</button>
+      <button class="filter-btn" data-category="kids" role="tab" aria-selected="false">Kid's Meals</button>
+      <button class="filter-btn" data-category="light" role="tab" aria-selected="false">Light Meals</button>
+      <button class="filter-btn" data-category="sides" role="tab" aria-selected="false">Sides</button>
+      <button class="filter-btn" data-category="drinks" role="tab" aria-selected="false">Drinks</button>
+      <button class="filter-btn" data-category="milkshakes" role="tab" aria-selected="false">Milkshakes</button>
     </div>
 
     <div id="menu-content">
@@ -342,22 +354,22 @@
     </div>
     <div class="steps-grid">
       <article class="step">
-        <div style="height:160px;border-radius:8px;overflow:hidden;margin-bottom:16px;"><img src="assets/images/grilled-meat.jpg" alt="Flame-grilled meat platter with grilled tomatoes and vegetables" style="width:100%;height:100%;object-fit:cover;" /></div>
-        <div class="yellow-text" style="font-family:var(--font-heading);font-weight:700;font-size:22px;">R85</div>
-        <h3>Deep South Platter</h3>
-        <p>Flame-grilled chicken, beef wors and lamb chops with chips and coleslaw.</p>
+        <div style="height:160px;border-radius:8px;overflow:hidden;margin-bottom:16px;"><img src="assets/images/mrd/howzit-gourmet-burger.png" alt="Howzit gourmet burger with crumbed chicken, cheese and hashbrown" style="width:100%;height:100%;object-fit:cover;" /></div>
+        <div class="yellow-text" style="font-family:var(--font-heading);font-weight:700;font-size:22px;">R120.00</div>
+        <h3>Howzit Gourmet Burger</h3>
+        <p>Crumbed chicken breast, cheese, hashbrown &amp; 1000 Island sauce.</p>
       </article>
       <article class="step">
-        <div style="height:160px;border-radius:8px;overflow:hidden;margin-bottom:16px;"><img src="assets/images/burger-bbq.jpg" alt="Smoky BBQ beef burger with melted cheese and lettuce" style="width:100%;height:100%;object-fit:cover;" /></div>
-        <div class="yellow-text" style="font-family:var(--font-heading);font-weight:700;font-size:22px;">R65</div>
-        <h3>Smoky BBQ Burger</h3>
-        <p>Beef patty, melted cheese, caramelised onion and house BBQ sauce.</p>
+        <div style="height:160px;border-radius:8px;overflow:hidden;margin-bottom:16px;"><img src="assets/images/mrd/van-special-gourmet-burger.png" alt="Van Special gourmet burger with beef patty, bacon, avo and feta" style="width:100%;height:100%;object-fit:cover;" /></div>
+        <div class="yellow-text" style="font-family:var(--font-heading);font-weight:700;font-size:22px;">R150.00</div>
+        <h3>Van Special Gourmet Burger</h3>
+        <p>Beef patty, bacon, avo &amp; feta — a customer favourite.</p>
       </article>
       <article class="step">
-        <div style="height:160px;border-radius:8px;overflow:hidden;margin-bottom:16px;"><img src="assets/images/grilled-chicken.jpg" alt="Flame-grilled chicken breast with roasted vegetables and lemon" style="width:100%;height:100%;object-fit:cover;" /></div>
-        <div class="yellow-text" style="font-family:var(--font-heading);font-weight:700;font-size:22px;">R110</div>
-        <h3>Flame-Grilled Chicken</h3>
-        <p>Chicken breast with lemon butter and seasonal vegetables.</p>
+        <div style="height:160px;border-radius:8px;overflow:hidden;margin-bottom:16px;"><img src="assets/images/mrd/chocolate-milkshake.png" alt="Chocolate milkshake served in a glass" style="width:100%;height:100%;object-fit:cover;" /></div>
+        <div class="yellow-text" style="font-family:var(--font-heading);font-weight:700;font-size:22px;">R55.00</div>
+        <h3>Chocolate Milkshake 500ml</h3>
+        <p>Thick, creamy and one of our most-ordered treats.</p>
       </article>
     </div>
   </div>
@@ -405,7 +417,7 @@
       <div>
         <div class="info-card">
           <h3><svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Find Us</h3>
-          <p>Main Road, Fish Hoek<br />Cape Town, Western Cape 7974<br />South Africa</p>
+          <p>146 Main Road, Fish Hoek<br />Cape Town, Western Cape 7974<br />South Africa</p>
         </div>
         <div class="info-card">
           <h3><svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call or WhatsApp</h3>

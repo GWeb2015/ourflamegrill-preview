@@ -33,22 +33,28 @@
 
   /* ---------- Seed data ---------- */
   function seed() {
+    const MRD = "assets/images/mrd/";
     const products = [
-      { id: "p1", name: "Flame-Grilled Chicken", price: 95, category: "Flame Grill", desc: "Half chicken flame-grilled with peri-peri or lemon & herb.", image: IMG_BASE + "grilled-chicken.jpg", tag: "BEST SELLER" },
-      { id: "p2", name: "Beef Wors", price: 85, category: "Flame Grill", desc: "Traditional boerewors with pap and chakalaka.", image: IMG_BASE + "grilled-meat.jpg", tag: "" },
-      { id: "p3", name: "Lamb Chops", price: 145, category: "Flame Grill", desc: "Tender lamb chops with rosemary and garlic.", image: IMG_BASE + "steak-grill.jpg", tag: "CHEF'S PICK" },
-      { id: "p4", name: "Smoky BBQ Burger", price: 65, category: "Flame-Grilled Burgers", desc: "Beef patty, cheese, onion and house BBQ sauce.", image: IMG_BASE + "burger-bbq.jpg", tag: "" },
-      { id: "p5", name: "Cheeseburger", price: 58, category: "Flame-Grilled Burgers", desc: "Beef patty, American cheese, pickles and special sauce.", image: IMG_BASE + "burger-cheese.jpg", tag: "" },
-      { id: "p6", name: "Full English Breakfast", price: 72, category: "All-Day Breakfast", desc: "Eggs, bacon, sausage, tomato, mushrooms, beans and toast.", image: IMG_BASE + "breakfast.jpg", tag: "ALL DAY" },
-      { id: "p7", name: "Stack of Pancakes", price: 48, category: "All-Day Breakfast", desc: "Buttermilk pancakes with syrup and fresh berries.", image: IMG_BASE + "pancakes.jpg", tag: "" },
-      { id: "p8", name: "Hot Chips", price: 28, category: "Sides & Drinks", desc: "Crispy chips with salt, peri-peri or cheese seasoning.", image: IMG_BASE + "fries.jpg", tag: "" },
-      { id: "p9", name: "Creamy Coleslaw", price: 24, category: "Sides & Drinks", desc: "Fresh cabbage and carrot in a creamy dressing.", image: IMG_BASE + "salad.jpg", tag: "" },
-      { id: "p10", name: "Milkshake", price: 38, category: "Sides & Drinks", desc: "Vanilla, chocolate or strawberry.", image: IMG_BASE + "milkshake.jpg", tag: "" },
+      { id: "p1", name: "Beef Burger", price: 95, category: "Classic Burgers", desc: "Flame-grilled beef burger with lettuce and tomato.", image: MRD + "beef-burger.png", tag: "MOST ORDERED" },
+      { id: "p2", name: "Crumbed Chicken Burger", price: 95, category: "Classic Burgers", desc: "Crumbed chicken burger with lettuce and mayo.", image: MRD + "crumbed-chicken-burger.png", tag: "" },
+      { id: "p3", name: "Double Beef Burger", price: 135, category: "Classic Burgers", desc: "Double beef patty burger.", image: MRD + "double-beef-burger.png", tag: "" },
+      { id: "p4", name: "Veggie Burger", price: 99, category: "Classic Burgers", desc: "Vegetarian burger.", image: MRD + "veggie-burger.png", tag: "" },
+      { id: "p5", name: "Howzit Gourmet Burger", price: 120, category: "Gourmet Burgers", desc: "Crumbed Chicken Breast, Cheese, Hashbrown & 1000 Island Sauce", image: MRD + "howzit-gourmet-burger.png", tag: "MOST ORDERED" },
+      { id: "p6", name: "Van Special Gourmet Burger", price: 150, category: "Gourmet Burgers", desc: "Beef Patty, Bacon, Avo & Feta", image: MRD + "van-special-gourmet-burger.png", tag: "MOST ORDERED" },
+      { id: "p7", name: "Dagwood Gourmet Burger", price: 130, category: "Gourmet Burgers", desc: "Beef Patty, Cheese, Bacon & fried Egg", image: MRD + "dagwood-gourmet-burger.png", tag: "" },
+      { id: "p8", name: "Lekker Gourmet Burger", price: 220, category: "Gourmet Burgers", desc: "Fillet Steak, Beef Patty, Bacon, Cheese & Choice of Sauce", image: MRD + "lekker-gourmet-burger.png", tag: "" },
+      { id: "p9", name: "1/2 Flame-Grilled Chicken & Hand Cut Chips", price: 165, category: "Flame Grilled Chicken", desc: "Half chicken flame-grilled with hand cut chips.", image: MRD + "half-chicken.png", tag: "" },
+      { id: "p10", name: "400g BBQ Pork Ribs & Hand Cut Chips", price: 240, category: "Ribs", desc: "BBQ pork ribs with hand cut chips.", image: MRD + "ribs.png", tag: "" },
+      { id: "p11", name: "Crumbed Chicken Gatsby", price: 150, category: "Gatsbys", desc: "Loaded Gatsby with crumbed chicken.", image: MRD + "crumbed-chicken-gatsby.png", tag: "MOST ORDERED" },
+      { id: "p12", name: "Hake & Chips", price: 145, category: "Seafood", desc: "Fresh hake with hand cut chips.", image: MRD + "hake-chips.png", tag: "" },
+      { id: "p13", name: "Regular Hand Cut Chips", price: 60, category: "Sides", desc: "Crispy hand cut chips.", image: MRD + "regular-chips.png", tag: "" },
+      { id: "p14", name: "Coleslaw Small", price: 40, category: "Sides", desc: "Fresh creamy coleslaw.", image: MRD + "coleslaw.png", tag: "" },
+      { id: "p15", name: "Chocolate Milkshake 500ml", price: 55, category: "Milkshake", desc: "Thick and creamy chocolate milkshake.", image: MRD + "chocolate-milkshake.png", tag: "MOST ORDERED" },
     ];
     const specials = [
-      { id: "s1", name: "Deep South Platter", price: 85, desc: "Flame-grilled chicken, wors and lamb chops with chips.", image: IMG_BASE + "grilled-meat.jpg", tag: "NEW" },
-      { id: "s2", name: "Smoky BBQ Burger", price: 65, desc: "Beef patty, melted cheese and house BBQ sauce.", image: IMG_BASE + "burger-bbq.jpg", tag: "POPULAR" },
-      { id: "s3", name: "Flame-Grilled Chicken", price: 110, desc: "Chicken breast with lemon butter and vegetables.", image: IMG_BASE + "grilled-chicken.jpg", tag: "CHEF'S PICK" },
+      { id: "s1", name: "Howzit Gourmet Burger", price: 120, desc: "Crumbed chicken, cheese, hashbrown & 1000 Island sauce.", image: MRD + "howzit-gourmet-burger.png", tag: "MOST ORDERED" },
+      { id: "s2", name: "Van Special Gourmet Burger", price: 150, desc: "Beef patty, bacon, avo & feta.", image: MRD + "van-special-gourmet-burger.png", tag: "MOST ORDERED" },
+      { id: "s3", name: "Chocolate Milkshake 500ml", price: 55, desc: "Our most-ordered milkshake.", image: MRD + "chocolate-milkshake.png", tag: "FAVOURITE" },
     ];
     const bookings = [
       { id: "b1", ref: "FG-104821", name: "Thandi Mokoena", phone: "082 456 1122", email: "thandi@example.com", date: todayISO(), time: "18:30", party: "4", notes: "Window table please", status: "Confirmed" },
@@ -60,24 +66,26 @@
       { id: "b7", ref: "FG-104827", name: "Nomsa Zulu", phone: "084 222 7788", email: "", date: addDays(-2), time: "12:00", party: "4", notes: "", status: "Completed" },
     ];
     const media = [
-      { id: "m1", name: "burger-bbq.jpg", url: IMG_BASE + "burger-bbq.jpg" },
-      { id: "m2", name: "burger-cheese.jpg", url: IMG_BASE + "burger-cheese.jpg" },
-      { id: "m3", name: "grilled-chicken.jpg", url: IMG_BASE + "grilled-chicken.jpg" },
-      { id: "m4", name: "grilled-meat.jpg", url: IMG_BASE + "grilled-meat.jpg" },
-      { id: "m5", name: "steak-grill.jpg", url: IMG_BASE + "steak-grill.jpg" },
-      { id: "m6", name: "breakfast.jpg", url: IMG_BASE + "breakfast.jpg" },
-      { id: "m7", name: "pancakes.jpg", url: IMG_BASE + "pancakes.jpg" },
-      { id: "m8", name: "fries.jpg", url: IMG_BASE + "fries.jpg" },
-      { id: "m9", name: "salad.jpg", url: IMG_BASE + "salad.jpg" },
-      { id: "m10", name: "coffee.jpg", url: IMG_BASE + "coffee.jpg" },
-      { id: "m11", name: "juice.jpg", url: IMG_BASE + "juice.jpg" },
-      { id: "m12", name: "milkshake.jpg", url: IMG_BASE + "milkshake.jpg" },
+      { id: "m1", name: "beef-burger.png", url: MRD + "beef-burger.png" },
+      { id: "m2", name: "crumbed-chicken-burger.png", url: MRD + "crumbed-chicken-burger.png" },
+      { id: "m3", name: "double-beef-burger.png", url: MRD + "double-beef-burger.png" },
+      { id: "m4", name: "veggie-burger.png", url: MRD + "veggie-burger.png" },
+      { id: "m5", name: "howzit-gourmet-burger.png", url: MRD + "howzit-gourmet-burger.png" },
+      { id: "m6", name: "van-special-gourmet-burger.png", url: MRD + "van-special-gourmet-burger.png" },
+      { id: "m7", name: "dagwood-gourmet-burger.png", url: MRD + "dagwood-gourmet-burger.png" },
+      { id: "m8", name: "half-chicken.png", url: MRD + "half-chicken.png" },
+      { id: "m9", name: "ribs.png", url: MRD + "ribs.png" },
+      { id: "m10", name: "crumbed-chicken-gatsby.png", url: MRD + "crumbed-chicken-gatsby.png" },
+      { id: "m11", name: "hake-chips.png", url: MRD + "hake-chips.png" },
+      { id: "m12", name: "regular-chips.png", url: MRD + "regular-chips.png" },
+      { id: "m13", name: "coleslaw.png", url: MRD + "coleslaw.png" },
+      { id: "m14", name: "chocolate-milkshake.png", url: MRD + "chocolate-milkshake.png" },
     ];
     const settings = {
       name: "Our Flame Grill", phone: "+27 21 782 1465",
       email: "info@ourpizzaplace.com",
       hours: "Mon–Thu 8:00–21:00 · Fri–Sat 8:00–22:00 · Sun 8:00–20:00",
-      address: "Main Road, Fish Hoek, Cape Town 7974",
+      address: "146 Main Road, Fish Hoek, Cape Town 7974",
     };
     return { products, specials, bookings, media, settings };
   }
