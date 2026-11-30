@@ -82,10 +82,10 @@
       { id: "m14", name: "chocolate-milkshake.png", url: MRD + "chocolate-milkshake.png" },
     ];
     const settings = {
-      name: "Our Flame Grill", phone: "+27 21 782 1465",
-      email: "info@ourpizzaplace.com",
-      hours: "Mon–Thu 8:00–21:00 · Fri–Sat 8:00–22:00 · Sun 8:00–20:00",
-      address: "146 Main Road, Fish Hoek, Cape Town 7974",
+      name: "Our Flame Grill", phone: "+27 21 879 2691",
+      email: "info@ourflamegrill.com",
+      hours: "Fish Hoek: Mon–Sat 12:00–20:30 · Meadowridge: Mon–Sun 09:00–21:00",
+      address: "146B Main Road, Fish Hoek, Cape Town 7974",
     };
     return { products, specials, bookings, media, settings };
   }

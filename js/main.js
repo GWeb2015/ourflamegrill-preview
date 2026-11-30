@@ -7,7 +7,12 @@
   const CURRENCY = "R";
   const CART_KEY = "flamegrill_cart";
   const BOOKING_KEY = "flamegrill_bookings";
-  const WA_NUMBER = "27217821465";
+  // Two venues — WhatsApp numbers and display names
+  const VENUES = {
+    fishhoek: { name: "Fish Hoek", wa: "27622798600", phone: "+27 21 879 2691" },
+    meadowridge: { name: "Meadowridge", wa: "27794685449", phone: "+27 21 879 7358" },
+  };
+  function venueFor(key) { return VENUES[key] || VENUES.meadowridge; }
 
   // Real menu and product photos from the client's own Mr D listing
   const MRD = "assets/images/mrd/";
@@ -188,6 +193,9 @@
     postcodeInput: $("ch-postcode"),
     waFloat: $("whatsapp-float"),
     waLabel: $("whatsapp-label"),
+    waChooser: $("whatsapp-chooser"),
+    venueSelect: $("ch-venue"),
+    bookingVenue: $("bk-venue"),
     bookingForm: $("booking-form"),
     bookingFormWrap: $("booking-form-wrap"),
     bookingConfirm: $("booking-confirm"),
@@ -537,7 +545,6 @@
     els.modalOverlay.style.display = "block";
     requestAnimationFrame(() => els.modalOverlay.classList.add("open"));
     document.body.style.overflow = "hidden";
-    updateFloatingWhatsApp();
   }
 
   function closeCheckoutModal() {
@@ -564,9 +571,10 @@
       const type = getOrderType();
       const fee = getDeliveryFee();
       const total = cartTotal() + fee;
+      const venue = venueFor(els.venueSelect.value);
 
       const lines = [
-        "*New Order — Our Flame Grill*", "",
+        "*New Order — Our Flame Grill " + venue.name + "*", "",
         "*Customer:* " + escText(f.name.value.trim()),
         "*Phone:* " + escText(f.phone.value.trim()),
         "*Order Type:* " + escText(type), "",
@@ -582,7 +590,7 @@
         lines.push("*Distance:* " + zoneText);
         lines.push("*Delivery Fee:* " + formatMoney(fee));
       } else {
-        lines.push("*Pickup:* Collect from Fish Hoek");
+        lines.push("*Pickup:* Collect from " + venue.name);
       }
 
       lines.push("*Total:* " + formatMoney(total));
@@ -595,28 +603,29 @@
       setTimeout(() => {
         btn.innerHTML = orig; btn.disabled = false;
         closeCheckoutModal();
-        window.open("https://wa.me/" + WA_NUMBER + "?text=" + lines.join("%0A"), "_blank");
-        showToast("Opening WhatsApp with your order...");
+        window.open("https://wa.me/" + venue.wa + "?text=" + lines.join("%0A"), "_blank");
+        showToast("Opening WhatsApp for " + venue.name + "...");
       }, 500);
     });
   }
 
-  /* ---------------- Floating WhatsApp ---------------- */
-  function updateFloatingWhatsApp() {
-    if (!cart.length) {
-      els.waFloat.href = "https://wa.me/" + WA_NUMBER + "?text=Hi%20Our%20Flame%20Grill%2C%20I%20would%20like%20to%20place%20an%20order.";
-      return;
-    }
-    let parts = ["Hi%20Our%20Flame%20Grill%2C%20I%20would%20like%20to%20order%3A"];
-    cart.forEach((item) => parts.push("%0A- " + encodeURIComponent(item.name) + " x" + item.qty + " — " + formatMoney(item.price * item.qty)));
-    parts.push("%0A%0A*Total:* " + formatMoney(cartTotal()));
-    els.waFloat.href = "https://wa.me/" + WA_NUMBER + "?text=" + parts.join("");
-  }
-
+  /* ---------------- Floating WhatsApp venue chooser ---------------- */
   function bindFloatingWhatsApp() {
-    updateFloatingWhatsApp();
+    if (!els.waFloat || !els.waChooser) return;
+    els.waFloat.addEventListener("click", (e) => {
+      e.preventDefault();
+      const open = els.waChooser.hidden;
+      els.waChooser.hidden = !open;
+      els.waFloat.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", (e) => {
+      if (!els.waChooser.hidden && !e.target.closest(".whatsapp-chooser") && e.target !== els.waFloat) {
+        els.waChooser.hidden = true;
+        els.waFloat.setAttribute("aria-expanded", "false");
+      }
+    });
     [["mouseenter", "add"], ["mouseleave", "remove"], ["focus", "add"], ["blur", "remove"]].forEach(([ev, method]) => {
-      els.waFloat.addEventListener(ev, () => els.waLabel.classList[method]("show"));
+      els.waFloat.addEventListener(ev, () => { if (els.waLabel) els.waLabel.classList[method]("show"); });
     });
   }
 
@@ -654,14 +663,15 @@
       if (!date || !time) { showMsg(els.bookingMsg, "Please choose a date and time.", "error"); return; }
 
       const ref = makeBookingRef();
-      const booking = { ref, date, time, party, name, phone, email, notes, created: new Date().toISOString() };
+      const venue = venueFor(els.bookingVenue.value);
+      const booking = { ref, venue: venue.name, date, time, party, name, phone, email, notes, created: new Date().toISOString() };
       bookings.push(booking);
       save(BOOKING_KEY, bookings);
 
       // Build WhatsApp booking message
       const prettyDate = formatDate(date);
       const lines = [
-        "*Table Booking — Our Flame Grill*", "",
+        "*Table Booking — Our Flame Grill " + venue.name + "*", "",
         "*Reference:* " + ref,
         "*Name:* " + escText(name),
         "*Phone:* " + escText(phone),
@@ -682,8 +692,8 @@
         els.bookingRef.textContent = "REF: " + ref;
         els.bookingFormWrap.style.display = "none";
         els.bookingConfirm.classList.add("show");
-        window.open("https://wa.me/" + WA_NUMBER + "?text=" + lines.join("%0A"), "_blank");
-        showToast("Booking sent via WhatsApp — ref " + ref);
+        window.open("https://wa.me/" + venue.wa + "?text=" + lines.join("%0A"), "_blank");
+        showToast("Booking sent to " + venue.name + " — ref " + ref);
       }, 600);
     });
 
